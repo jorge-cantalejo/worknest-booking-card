@@ -1,0 +1,543 @@
+/* ================================================================
+   WorkNest — Booking Card Component
+   styles.css
+   Autor: Senior Design Engineer · Sonnet 4.6
+   Fuente: Figma (node 10622:16205) — WorkNest - Jorge Cantalejo
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   1. DESIGN TOKENS — CSS Custom Properties
+   Prefijo: --wn- (WorkNest)
+   Escala de espaciado: múltiplos de 4 px
+   ---------------------------------------------------------------- */
+
+:root {
+  /* ----- Tipografía ----- */
+  --wn-font-family-primary: 'Inter', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Helvetica, Arial, sans-serif;
+
+  --wn-font-size-sm:   14px; /* body/meta */
+  --wn-font-size-base: 16px; /* button label, price */
+  --wn-font-size-md:   20px; /* card title */
+
+  --wn-font-weight-medium:   500;
+  --wn-font-weight-semibold: 600;
+
+  --wn-line-height-sm:   20px; /* 14px text */
+  --wn-line-height-base: 24px; /* 16px text */
+  --wn-line-height-md:   24px; /* 20px text */
+  --wn-line-height-price: 22px; /* price "5 €/h" */
+
+  --wn-letter-spacing-tight: -0.16px; /* sm text */
+  --wn-letter-spacing-none:   0px;
+  --wn-letter-spacing-price: -0.18px;
+
+  /* ----- Espaciado (múltiplos de 4 px) ----- */
+  --wn-space-2xs: 2px;   /* 0.5×  */
+  --wn-space-xs:  4px;   /* 1×    — card outer padding */
+  --wn-space-sm:  8px;   /* 2×    — intra-group gap */
+  --wn-space-md:  12px;  /* 3×    */
+  --wn-space-lg:  16px;  /* 4×    — section padding / gap */
+  --wn-space-xl:  24px;  /* 6×    — button horizontal padding */
+  --wn-space-2xl: 32px;  /* 8×    */
+  --wn-space-3xl: 40px;  /* 10×   — footer height */
+  --wn-space-4xl: 48px;  /* 12×   */
+
+  /* ----- Border Radius ----- */
+  --wn-radius-sm:   8px;
+  --wn-radius-md:   12px;   /* image frame */
+  --wn-radius-lg:   16px;   /* card */
+  --wn-radius-full: 9999px; /* badge, button */
+
+  /* ----- Colores / Background ----- */
+  --wn-color-bg-default:  #FFFFFF;
+  --wn-color-bg-subtle:   #F3F4F6;
+  --wn-color-bg-page:     #F1F5F9;
+
+  /* ----- Colores / Border ----- */
+  --wn-color-border-muted: #E5E7EB;
+
+  /* ----- Colores / Text ----- */
+  --wn-color-text-default:  #111827;
+  --wn-color-text-muted:    #6B7280;
+  --wn-color-text-inverted: #FFFFFF;
+
+  /* ----- Colores / Primary ----- */
+  --wn-color-primary-bg:   #2D6BE4;
+  --wn-color-primary-hover: #1B4EB1;
+
+  /* ----- Colores / Success (green) ----- */
+  --wn-color-success-bg-subtle: #DCFCE7;
+  --wn-color-success-text:      #16A34A;
+
+  /* ----- Colores / Warning (amber) ----- */
+  --wn-color-warning-bg-subtle: #FEF3C7;
+  --wn-color-warning-text:      #D97706;
+
+  /* ----- Colores / Danger (red) ----- */
+  --wn-color-danger-bg-subtle: #FEE2E2;
+  --wn-color-danger-text:      #DC2626;
+
+  /* ----- Elevación / Sombras ----- */
+  --wn-shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.07),
+                    0 1px 2px -1px rgba(0, 0, 0, 0.04);
+  --wn-shadow-card-hover: 0 8px 24px 0 rgba(0, 0, 0, 0.10),
+                          0 2px 6px -2px rgba(0, 0, 0, 0.06);
+
+  /* ----- Transición ----- */
+  --wn-transition-base: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* ================================================================
+   2. RESET MÍNIMO
+   ================================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--wn-font-family-primary);
+  background-color: var(--wn-color-bg-page);
+  color: var(--wn-color-text-default);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+  font-weight: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+hr {
+  border: none;
+}
+
+
+/* ================================================================
+   3. PÁGINA VITRINA — LAYOUT
+   ================================================================ */
+
+.showcase-page {
+  min-height: 100vh;
+  padding: var(--wn-space-2xl) var(--wn-space-lg);
+}
+
+/* ----- Encabezado de documentación ----- */
+.showcase-header {
+  max-width: 1200px;
+  margin: 0 auto var(--wn-space-2xl);
+}
+
+.showcase-header__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wn-space-sm);
+  font-size: 11px;
+  font-weight: var(--wn-font-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wn-color-primary-bg);
+  margin-bottom: var(--wn-space-sm);
+}
+
+.showcase-header__eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--wn-radius-full);
+  background: var(--wn-color-primary-bg);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.7); }
+}
+
+.showcase-header__title {
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: var(--wn-font-weight-semibold);
+  color: var(--wn-color-text-default);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--wn-space-sm);
+}
+
+.showcase-header__desc {
+  font-size: var(--wn-font-size-sm);
+  color: var(--wn-color-text-muted);
+  max-width: 52ch;
+  line-height: 1.6;
+}
+
+/* ----- Grid de variantes ----- */
+
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--wn-space-xl);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Etiqueta de estado debajo de la card */
+.showcase-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wn-space-sm);
+}
+
+.showcase-item__label {
+  text-align: center;
+  font-size: 12px;
+  font-weight: var(--wn-font-weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--wn-color-text-muted);
+}
+
+
+/* ================================================================
+   4. COMPONENTE — .booking-card  (Block)
+   ================================================================ */
+
+.booking-card {
+  /* Layout */
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  /* Spacing */
+  padding: var(--wn-space-xs); /* 4px — space/xs */
+
+  /* Visual */
+  background-color: var(--wn-color-bg-default);
+  border: 1px solid var(--wn-color-border-muted);
+  border-radius: var(--wn-radius-lg); /* 16px */
+  overflow: hidden;
+
+  /* Interaction */
+  cursor: pointer;
+  transition:
+    box-shadow var(--wn-transition-base),
+    transform var(--wn-transition-base);
+
+  /* A11y */
+  position: relative;
+}
+
+.booking-card:hover {
+  box-shadow: var(--wn-shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+
+/* ================================================================
+   4.1 ELEMENTO — __image  (Workspace Image frame)
+   ================================================================ */
+
+.booking-card__image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 14 / 9;
+  border-radius: var(--wn-radius-md); /* 12px */
+  overflow: hidden;
+
+  /* Padding de 16px para posicionar el badge */
+  padding: var(--wn-space-lg); /* 16px — space/base */
+
+  background-color: #C8CDD6; /* fallback si la imagen no carga */
+  background-image: url('workspace.png');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Gradient overlay: negro 20% → transparente (top 40%) */
+.booking-card__image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.20) 0%,
+    rgba(0, 0, 0, 0.00) 40%
+  );
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+
+/* ================================================================
+   4.2 ELEMENTO — __badge  (Confirmation Badge)
+   ================================================================ */
+
+.booking-card__badge {
+  position: relative; /* sobre el ::after del __image */
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+
+  padding: 4px 10px; /* top/bottom: 4px, left/right: 10px */
+  border-radius: var(--wn-radius-full); /* 48px / full */
+
+  /* Tamaño máximo de texto */
+  white-space: nowrap;
+}
+
+/* ----- Modificadores de color del badge ----- */
+
+/* Green — Upcoming, In Progress */
+.booking-card__badge--success {
+  background-color: var(--wn-color-success-bg-subtle);
+}
+
+/* Amber — Expiring soon */
+.booking-card__badge--warning {
+  background-color: var(--wn-color-warning-bg-subtle);
+}
+
+/* Red — Cancelled */
+.booking-card__badge--danger {
+  background-color: var(--wn-color-danger-bg-subtle);
+}
+
+/* Gray — Completed */
+.booking-card__badge--neutral {
+  background-color: var(--wn-color-bg-subtle);
+}
+
+
+/* ================================================================
+   4.3 ELEMENTO — __badge-text
+   ================================================================ */
+
+.booking-card__badge-text {
+  font-size: var(--wn-font-size-sm);    /* 14px */
+  line-height: var(--wn-line-height-sm); /* 20px */
+  letter-spacing: var(--wn-letter-spacing-tight); /* -0.16px */
+  font-weight: var(--wn-font-weight-medium); /* 500 — unificado */
+}
+
+/* Text colors por variante */
+.booking-card__badge--success .booking-card__badge-text { color: var(--wn-color-success-text); }
+.booking-card__badge--warning .booking-card__badge-text { color: var(--wn-color-warning-text); }
+.booking-card__badge--danger  .booking-card__badge-text { color: var(--wn-color-danger-text);  }
+.booking-card__badge--neutral .booking-card__badge-text { color: var(--wn-color-text-muted);   }
+
+
+/* ================================================================
+   4.4 ELEMENTO — __body  (Booking Info section)
+   ================================================================ */
+
+.booking-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wn-space-lg); /* 16px — space/lg */
+
+  padding: var(--wn-space-lg); /* 16px all sides — space/lg */
+}
+
+
+/* ================================================================
+   4.5 ELEMENTO — __workspace  (Workspace Info group)
+   ================================================================ */
+
+.booking-card__workspace {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wn-space-sm); /* 8px — space/sm */
+}
+
+
+/* ================================================================
+   4.6 ELEMENTO — __title  (Result Space Name)
+   ================================================================ */
+
+.booking-card__title {
+  font-size: var(--wn-font-size-md);     /* 20px */
+  font-weight: var(--wn-font-weight-semibold); /* 600 */
+  line-height: var(--wn-line-height-md); /* 24px */
+  letter-spacing: var(--wn-letter-spacing-none); /* 0 */
+  color: var(--wn-color-text-default);
+}
+
+
+/* ================================================================
+   4.7 ELEMENTO — __meta  (Booking Details: location + desk)
+   ================================================================ */
+
+.booking-card__meta {
+  font-size: var(--wn-font-size-sm);     /* 14px */
+  font-weight: var(--wn-font-weight-medium); /* 500 */
+  line-height: var(--wn-line-height-sm); /* 20px */
+  letter-spacing: var(--wn-letter-spacing-tight); /* -0.16px */
+  color: var(--wn-color-text-muted);
+}
+
+
+/* ================================================================
+   4.8 ELEMENTO — __divider  (Line 1)
+   ================================================================ */
+
+.booking-card__divider {
+  height: 1px;
+  background-color: var(--wn-color-border-muted);
+}
+
+
+/* ================================================================
+   4.9 ELEMENTO — __footer  (Container)
+   ================================================================ */
+
+.booking-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wn-space-lg); /* 16px */
+  min-height: var(--wn-space-3xl); /* 40px */
+}
+
+
+/* ================================================================
+   4.10 ELEMENTO — __time  (Booking Info: icon + time text)
+   ================================================================ */
+
+.booking-card__time {
+  display: flex;
+  align-items: center;
+  gap: var(--wn-space-sm); /* 8px — space/sm */
+  flex-shrink: 0;
+}
+
+.booking-card__time-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--wn-color-text-muted);
+}
+
+.booking-card__time-text {
+  font-size: var(--wn-font-size-sm);     /* 14px */
+  font-weight: var(--wn-font-weight-medium); /* 500 */
+  line-height: var(--wn-line-height-sm); /* 20px */
+  letter-spacing: var(--wn-letter-spacing-tight); /* -0.16px */
+  color: var(--wn-color-text-muted);
+  white-space: nowrap;
+}
+
+
+/* ================================================================
+   4.11 ELEMENTO — __price  (Suggested: "5 €/h")
+   ================================================================ */
+
+.booking-card__price {
+  font-size: var(--wn-font-size-base);   /* 16px */
+  font-weight: 500; /* medium */
+  line-height: var(--wn-line-height-price); /* 22px */
+  letter-spacing: var(--wn-letter-spacing-price); /* -0.18px */
+  color: var(--wn-color-primary-bg);
+}
+
+
+/* ================================================================
+   4.12 ELEMENTO — __btn  (Button)
+   ================================================================ */
+
+.booking-card__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: var(--wn-space-3xl);  /* 40px — size/4xl */
+  padding: 0 var(--wn-space-xl); /* 0 24px — space/xl */
+  border-radius: var(--wn-radius-full); /* 48px / pill */
+
+  font-size: var(--wn-font-size-base);   /* 16px */
+  font-weight: 500; /* medium */
+  line-height: var(--wn-line-height-base); /* 24px */
+  letter-spacing: var(--wn-letter-spacing-none); /* 0 */
+  color: var(--wn-color-text-inverted);  /* #FFFFFF */
+  white-space: nowrap;
+
+  background-color: var(--wn-color-primary-bg); /* #2D6BE4 */
+
+  transition: background-color var(--wn-transition-base);
+}
+
+.booking-card__btn:hover {
+  background-color: var(--wn-color-primary-hover);
+}
+
+.booking-card__btn:focus-visible {
+  outline: 2px solid var(--wn-color-primary-bg);
+  outline-offset: 2px;
+}
+
+/* Modificador: full-width (Expiring / Cancelled / Completed) */
+.booking-card__btn--full {
+  width: 100%;
+}
+
+
+/* ================================================================
+   5. MODIFICADORES DE ESTADO DEL CARD BLOCK
+   ================================================================ */
+
+/* --- 5.1 Upcoming (sin cambios visuales adicionales al shell) --- */
+/* El badge es success (green) + time info en footer              */
+
+/* --- 5.2 In progress --- */
+/* Mismo esquema visual que Upcoming                              */
+
+/* --- 5.4 Cancelled --- */
+/* El badge es danger.                                            */
+
+/* --- 5.5 Completed --- */
+/* El badge es neutral/gray.                                      */
+
+
+/* ================================================================
+   6. RESPONSIVE
+   ================================================================ */
+
+@media (max-width: 990px) {
+  .showcase-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .showcase-page {
+    padding: var(--wn-space-lg) var(--wn-space-sm);
+  }
+
+  .showcase-header,
+  .showcase-grid {
+    max-width: 420px;
+  }
+
+  .showcase-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 360px) {
+  /* Estilos específicos para pantallas muy pequeñas si fuesen necesarios */
+}

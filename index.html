@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Vitrina de documentación del componente Booking Card de WorkNest — muestra todos los estados del componente: Upcoming, In Progress, Expiring Soon, Cancelled, Completed y Suggested." />
+  <title>Booking Card — WorkNest Component Documentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- ============================================================
+       PÁGINA VITRINA — Booking Card Component Documentation
+       ============================================================ -->
+  <div class="showcase-page" role="main">
+
+    <!-- ---------------------------------------------------------
+         ENCABEZADO DE DOCUMENTACIÓN
+         --------------------------------------------------------- -->
+    <header class="showcase-header" role="banner">
+
+      <p class="showcase-header__eyebrow" aria-label="WorkNest Design System">
+        <span class="showcase-header__eyebrow-dot" aria-hidden="true"></span>
+        WorkNest Design System
+      </p>
+
+      <h1 class="showcase-header__title">Booking Card</h1>
+
+      <p class="showcase-header__desc">
+        Main reservation card component used on the home screen. It displays the status, location, and specific details
+        of a workspace booking, allowing the user to take contextual actions.
+      </p>
+    </header>
+
+
+
+    <section class="showcase-grid" aria-label="Estados del componente Booking Card">
+
+      <!-- =====================================================
+           ESTADO 1 — Upcoming
+           Reserva confirmada que comienza pronto.
+           Badge: verde "Today" (SemiBold)
+           Footer: ícono calendario + hora · botón "Extend" (HUG)
+           ===================================================== -->
+      <div class="showcase-item">
+        <article class="booking-card booking-card--upcoming" aria-label="Reserva próxima — WorkNest Gran Vía">
+          <!-- Imagen de espacio con badge de estado -->
+          <div class="booking-card__image" role="img" aria-label="Foto de WorkNest Gran Vía">
+            <div class="booking-card__badge booking-card__badge--success" role="status"
+              aria-label="Estado: reserva para hoy">
+              <span class="booking-card__badge-text">Today</span>
+            </div>
+          </div>
+
+          <!-- Información de la reserva -->
+          <div class="booking-card__body">
+            <div class="booking-card__workspace">
+              <h3 class="booking-card__title">WorkNest Gran Vía</h3>
+              <p class="booking-card__meta">Madrid · Hot desk #31</p>
+            </div>
+
+            <hr class="booking-card__divider" aria-hidden="true" />
+
+            <div class="booking-card__footer">
+              <div class="booking-card__time">
+                <!-- Ícono calendario (SVG inline, 16×16) -->
+                <svg class="booking-card__time-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 6v6l4 2" />
+                </svg>
+                <span class="booking-card__time-text">09:00 – 10:00 AM</span>
+              </div>
+              <button class="booking-card__btn" type="button" aria-label="Extender la reserva de WorkNest Gran Vía">
+                Extend
+              </button>
+            </div>
+          </div>
+        </article>
+        <p class="showcase-item__label">Upcoming State</p>
+      </div>
+
+      <!-- =====================================================
+           ESTADO 2 — In Progress
+           Reserva actualmente activa.
+           Badge: verde "In Progress" (SemiBold)
+           Footer: ícono calendario + hora fin · botón "Extend" (HUG)
+           ===================================================== -->
+      <div class="showcase-item">
+        <article class="booking-card booking-card--in-progress" aria-label="Reserva en curso — WorkNest Gran Vía">
+          <div class="booking-card__image" role="img" aria-label="Foto de WorkNest Gran Vía">
+            <div class="booking-card__badge booking-card__badge--success" role="status" aria-label="Estado: en curso">
+              <span class="booking-card__badge-text">In Progress</span>
+            </div>
+          </div>
+
+          <div class="booking-card__body">
+            <div class="booking-card__workspace">
+              <h3 class="booking-card__title">WorkNest Gran Vía</h3>
+              <p class="booking-card__meta">Madrid · Hot desk #31</p>
+            </div>
+
+            <hr class="booking-card__divider" aria-hidden="true" />
+
+            <div class="booking-card__footer">
+              <div class="booking-card__time">
+                <svg class="booking-card__time-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 6v6l4 2" />
+                </svg>
+                <span class="booking-card__time-text">Ends at 10:00 AM</span>
+              </div>
+              <button class="booking-card__btn" type="button"
+                aria-label="Extender la sesión activa en WorkNest Gran Vía">
+                Extend
+              </button>
+            </div>
+          </div>
+        </article>
+        <p class="showcase-item__label">In Progress State</p>
+      </div>
+
+      <!-- =====================================================
+           ESTADO 3 — Expiring Soon
+           La sesión termina en 15 minutos.
+           Badge: ámbar "Ends in 15 mins" (Medium)
+           Footer: botón "Extend time" (ancho completo)
+           ===================================================== -->
+      <div class="showcase-item">
+        <article class="booking-card booking-card--expiring-soon"
+          aria-label="Reserva expirando pronto — WorkNest Gran Vía">
+          <div class="booking-card__image" role="img" aria-label="Foto de WorkNest Gran Vía">
+            <div class="booking-card__badge booking-card__badge--warning" role="alert"
+              aria-label="Atención: la sesión termina en 15 minutos">
+              <span class="booking-card__badge-text">Ends in 15 mins</span>
+            </div>
+          </div>
+
+          <div class="booking-card__body">
+            <div class="booking-card__workspace">
+              <h3 class="booking-card__title">WorkNest Gran Vía</h3>
+              <p class="booking-card__meta">Madrid · Hot desk #31</p>
+            </div>
+
+            <hr class="booking-card__divider" aria-hidden="true" />
+
+            <div class="booking-card__footer">
+              <button class="booking-card__btn booking-card__btn--full" type="button"
+                aria-label="Extender el tiempo de la reserva en WorkNest Gran Vía">
+                Extend time
+              </button>
+            </div>
+          </div>
+        </article>
+        <p class="showcase-item__label">Expiring Soon State</p>
+      </div>
+
+      <!-- =====================================================
+           ESTADO 4 — Cancelled
+           Reserva cancelada.
+           Badge: rojo "Cancelled" (Medium)
+           Footer: botón "Find other spaces" (ancho completo)
+           ===================================================== -->
+      <div class="showcase-item">
+        <article class="booking-card booking-card--cancelled" aria-label="Reserva cancelada — WorkNest Gran Vía">
+          <div class="booking-card__image" role="img" aria-label="Foto de WorkNest Gran Vía">
+            <div class="booking-card__badge booking-card__badge--danger" role="status" aria-label="Estado: cancelada">
+              <span class="booking-card__badge-text">Cancelled</span>
+            </div>
+          </div>
+
+          <div class="booking-card__body">
+            <div class="booking-card__workspace">
+              <h3 class="booking-card__title">WorkNest Gran Vía</h3>
+              <p class="booking-card__meta">Madrid · Hot desk #31</p>
+            </div>
+
+            <hr class="booking-card__divider" aria-hidden="true" />
+
+            <div class="booking-card__footer">
+              <button class="booking-card__btn booking-card__btn--full" type="button"
+                aria-label="Buscar otros espacios disponibles">
+                Find other spaces
+              </button>
+            </div>
+          </div>
+        </article>
+        <p class="showcase-item__label">Cancelled State</p>
+      </div>
+
+      <!-- =====================================================
+           ESTADO 5 — Completed
+           Reserva finalizada con éxito.
+           Badge: gris "Completed" (Medium)
+           Footer: botón "Book again" (ancho completo)
+           ===================================================== -->
+      <div class="showcase-item">
+        <article class="booking-card booking-card--completed" aria-label="Reserva completada — WorkNest Gran Vía">
+          <div class="booking-card__image" role="img" aria-label="Foto de WorkNest Gran Vía">
+            <div class="booking-card__badge booking-card__badge--neutral" role="status" aria-label="Estado: completada">
+              <span class="booking-card__badge-text">Completed</span>
+            </div>
+          </div>
+
+          <div class="booking-card__body">
+            <div class="booking-card__workspace">
+              <h3 class="booking-card__title">WorkNest Gran Vía</h3>
+              <p class="booking-card__meta">Madrid · Hot desk #31</p>
+            </div>
+
+            <hr class="booking-card__divider" aria-hidden="true" />
+
+            <div class="booking-card__footer">
+              <button class="booking-card__btn booking-card__btn--full" type="button"
+                aria-label="Repetir reserva en WorkNest Gran Vía">
+                Book again
+              </button>
+            </div>
+          </div>
+        </article>
+        <p class="showcase-item__label">Completed State</p>
+      </div>
+
+      <!-- =====================================================
+           ESTADO 6 — Suggested
+           Espacio recomendado por el sistema (sin reserva activa).
+           Sin badge en imagen.
+           Footer: precio "5 €/h" (azul primario) + botón "Book now" (HUG)
+           ===================================================== -->
+      <div class="showcase-item">
+        <article class="booking-card booking-card--suggested" aria-label="Espacio sugerido — WorkNest Gran Vía">
+          <!-- Imagen sin badge -->
+          <div class="booking-card__image" role="img" aria-label="Foto de WorkNest Gran Vía">
+            <!-- Sin badge en estado Suggested -->
+          </div>
+
+          <div class="booking-card__body">
+            <div class="booking-card__workspace">
+              <h3 class="booking-card__title">WorkNest Gran Vía</h3>
+              <p class="booking-card__meta">Madrid · Hot desk #31</p>
+            </div>
+
+            <hr class="booking-card__divider" aria-hidden="true" />
+
+            <div class="booking-card__footer">
+              <!-- Precio -->
+              <span class="booking-card__price" aria-label="Precio: 5 euros por hora">
+                5 €/h
+              </span>
+              <!-- Botón HUG (auto width) -->
+              <button class="booking-card__btn" type="button"
+                aria-label="Reservar ahora WorkNest Gran Vía a 5 euros por hora">
+                Book now
+              </button>
+            </div>
+          </div>
+        </article>
+        <p class="showcase-item__label">Suggested State</p>
+      </div>
+
+    </section><!-- /showcase-grid -->
+
+    <!-- Footer de página -->
+    <footer
+      style="max-width:1200px;margin:48px auto 0;text-align:center;font-size:12px;color:var(--wn-color-text-muted);"
+      role="contentinfo">
+      WorkNest Design System · by Jorge Cantalejo</footer>
+
+  </div><!-- /showcase-page -->
+</body>
+
+</html>
